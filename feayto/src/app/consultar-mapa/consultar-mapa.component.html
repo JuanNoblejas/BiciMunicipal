@@ -1,0 +1,16 @@
+<h1>Mapa de {{ municipio || 'mi municipio' }}</h1>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+@if (!errorMessage) {
+  <p>
+    {{ conectado ? 'Conectado: el mapa se actualiza solo cada pocos segundos.' : 'Conectando...' }}
+    Estaciones: {{ numeroEstaciones }} · Bicicletas en circulación: {{ numeroBicicletas }}
+  </p>
+  @if (!simuladorDisponible) {
+    <!-- Escenario alternativo: el simulador no responde -->
+    <p class="aviso">El simulador no está disponible ahora mismo: no se pueden mostrar las bicicletas en circulación.</p>
+  }
+}
+
+<div id="mapa-municipio"></div>

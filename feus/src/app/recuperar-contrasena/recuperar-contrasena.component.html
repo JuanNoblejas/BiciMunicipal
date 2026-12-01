@@ -1,0 +1,19 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>¿Has olvidado tu contraseña?</h2>
+  <p>Escribe tu correo y te enviaremos un enlace para crear una nueva.</p>
+
+  <label for="rec-email">Correo electrónico</label>
+  <input id="rec-email" type="email" formControlName="email">
+  <span class="error" *ngIf="form.controls.email.invalid && form.controls.email.touched">
+    Escribe un correo electrónico válido.
+  </span>
+
+  <p class="success" *ngIf="message" role="status">{{ message }}</p>
+  <p class="error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Enviando...' : 'Enviar enlace' }}
+  </button>
+
+  <a routerLink="/login">Volver a iniciar sesión</a>
+</form>

@@ -1,0 +1,52 @@
+<h1>Ubicar estación</h1>
+
+<p>
+  Calle: <input type="text" [(ngModel)]="calle" placeholder="Por ejemplo: Toledo">
+  <button (click)="buscar()">Buscar puntos de interés</button>
+</p>
+
+@if (puntos.length > 0) {
+  <p>Elige el punto de interés donde estará la estación:</p>
+  <table border="1">
+    <thead>
+      <tr><th></th><th>Calle</th><th>Número</th><th>Código postal</th></tr>
+    </thead>
+    <tbody>
+      @for (p of puntos; track p.id) {
+        <tr (click)="seleccionar(p)" [class.seleccionado]="p === puntoSeleccionado">
+          <td><input type="radio" name="punto" [checked]="p === puntoSeleccionado"></td>
+          <td>{{ p.calle }}</td>
+          <td>{{ p.numero }}</td>
+          <td>{{ p.codigoPostal }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+@if (puntoSeleccionado) {
+  <p>
+    Capacidad (número máximo de bicicletas):
+    <input type="number" [(ngModel)]="capacidad" min="1">
+    <button (click)="crear()">Crear estación en {{ puntoSeleccionado.calle }}, {{ puntoSeleccionado.numero }}</button>
+  </p>
+}
+
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<h2>Estaciones de mi municipio</h2>
+@if (estaciones.length === 0) {
+  <p>Todavía no hay estaciones.</p>
+} @else {
+  <table border="1">
+    <thead>
+      <tr><th>Id</th><th>Dirección</th><th>Bicicletas / capacidad</th></tr>
+    </thead>
+    <tbody>
+      @for (e of estaciones; track e.id) {
+        <tr><td>{{ e.id }}</td><td>{{ e.direccion }}</td><td>{{ e.bicicletas }} / {{ e.capacidad }}</td></tr>
+      }
+    </tbody>
+  </table>
+}

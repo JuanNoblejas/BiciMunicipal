@@ -1,0 +1,6 @@
+button { padding: .6rem 1rem; border: 0; border-radius: .4rem; color: white; background: #176b87; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+.tarjeta { max-width: 28rem; padding: .8rem; border: 1px solid #ccd6e0; border-radius: .4rem; margin-bottom: .5rem; }
+.ayuda { color: #555; font-size: .85rem; }
+.error { color: #b42318; }
+.success { color: #1a7f37; }

@@ -1,0 +1,16 @@
+<form [formGroup]="form" (ngSubmit)="verificar()">
+  <div class="form-group">
+    <label for="verify-email">Correo electrónico</label>
+    <input id="verify-email" type="email" formControlName="email">
+  </div>
+  <div class="form-group">
+    <label for="code">Código de 6 dígitos</label>
+    <input id="code" type="text" inputmode="numeric" maxlength="6" formControlName="code">
+  </div>
+  <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Verificando...' : 'Introducir código' }}
+  </button>
+</form>
+
+<p class="success-msg" *ngIf="token">Código válido. Sesión iniciada.</p>

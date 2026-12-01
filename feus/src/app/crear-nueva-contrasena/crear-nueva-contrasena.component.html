@@ -1,0 +1,33 @@
+<section class="auth-form" *ngIf="enlaceNoValido">
+  <h2>Crear nueva contraseña</h2>
+  <!-- Mensaje conjunto: no se dice si el enlace ha caducado o si no existe. -->
+  <p class="error" role="alert">
+    El enlace para cambiar la contraseña ha caducado o no existe.
+  </p>
+  <a routerLink="/recuperar-contrasena">Solicitar un enlace nuevo</a>
+</section>
+
+<form class="auth-form" *ngIf="!enlaceNoValido" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Crear nueva contraseña</h2>
+
+  <label for="nueva-pwd">Nueva contraseña</label>
+  <input id="nueva-pwd" type="password" formControlName="password">
+  <span class="error" *ngIf="form.controls.password.invalid && form.controls.password.touched">
+    Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.
+  </span>
+
+  <label for="nueva-pwd2">Confirmar contraseña</label>
+  <input id="nueva-pwd2" type="password" formControlName="passwordConfirmation">
+  <span class="error" *ngIf="form.errors?.['passwordMismatch'] && form.controls.passwordConfirmation.touched">
+    Las contraseñas no coinciden.
+  </span>
+
+  <p class="success" *ngIf="message" role="status">{{ message }}</p>
+  <p class="error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Guardando...' : 'Cambiar contraseña' }}
+  </button>
+
+  <a routerLink="/login">Ir a iniciar sesión</a>
+</form>

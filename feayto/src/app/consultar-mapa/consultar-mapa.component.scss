@@ -1,0 +1,13 @@
+#mapa-municipio {
+  height: 600px;
+  width: 100%;
+}
+
+.error { color: #b42318; }
+.aviso { color: #9a6700; }
+
+::ng-deep .bicycle-marker {
+  font-size: 28px;
+  line-height: 32px;
+  text-align: center;
+}

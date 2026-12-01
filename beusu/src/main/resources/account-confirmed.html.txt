@@ -1,0 +1,6 @@
+<html>
+<body>
+<p>Tu cuenta se ha confirmado correctamente.</p>
+<p>Ya puedes iniciar sesión y acceder a todos nuestros servicios.</p>
+</body>
+</html>

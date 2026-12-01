@@ -1,0 +1,88 @@
+<main class="portal-shell">
+  <section class="welcome-panel">
+    <div class="brand-mark" aria-hidden="true">A</div>
+    <p class="eyebrow">Sede electrónica</p>
+    <h1>Portal del Ayuntamiento</h1>
+    <p class="welcome-copy">
+      Gestiona tus trámites municipales de forma sencilla, segura y desde
+      cualquier lugar.
+    </p>
+    <div class="welcome-points">
+      <span><strong>01</strong> Accede a tus servicios</span>
+      <span><strong>02</strong> Consulta tus gestiones</span>
+      <span><strong>03</strong> Mantente informado</span>
+    </div>
+  </section>
+
+  <section class="auth-card" aria-labelledby="auth-title">
+    <div class="auth-heading">
+      <p class="eyebrow">Área ciudadana</p>
+      <h2 id="auth-title">
+        {{ authMode === 'login' ? 'Inicia sesión' : authMode === 'register' ? 'Crea tu cuenta' : authMode === 'activate' ? 'Activa el segundo factor' : authMode === 'verify' ? 'Verifica tu acceso' : authMode === 'confirm' ? 'Confirma tu cuenta' : authMode === 'reset-request' ? 'Recupera tu contraseña' : 'Crea una nueva contraseña' }}
+      </h2>
+      <p>
+        {{ authMode === 'login'
+          ? 'Introduce tus credenciales para entrar al portal.'
+          : authMode === 'register'
+          ? 'Regístrate para acceder a todos los servicios.'
+          : authMode === 'activate'
+            ? 'Genera el secreto y escanea el QR con Google Authenticator.'
+            : authMode === 'verify'
+              ? 'Introduce el código de seis dígitos generado en tu móvil.'
+              : authMode === 'reset-request'
+                ? 'Te enviaremos instrucciones si el correo está registrado.'
+                : 'Usa el enlace recibido por correo para continuar.' }}
+      </p>
+    </div>
+
+    <nav class="auth-tabs" aria-label="Acceso al portal">
+      <button
+        type="button"
+        [class.active]="authMode === 'login'"
+        (click)="authMode = 'login'"
+      >
+        Iniciar sesión
+      </button>
+      <button
+        type="button"
+        [class.active]="authMode === 'register'"
+        (click)="authMode = 'register'"
+      >
+        Registrarse
+      </button>
+      <button
+        type="button"
+        [class.active]="authMode === 'activate'"
+        (click)="authMode = 'activate'"
+      >
+        Activar 2FA
+      </button>
+      <button
+        type="button"
+        [class.active]="authMode === 'verify'"
+        (click)="authMode = 'verify'"
+      >
+        Introducir código
+      </button>
+      <button type="button" [class.active]="authMode === 'reset-request'" (click)="authMode = 'reset-request'">
+        Recuperar contraseña
+      </button>
+    </nav>
+
+    @if (authMode === 'login') {
+      <app-login></app-login>
+    } @else if (authMode === 'register') {
+      <app-registro></app-registro>
+    } @else if (authMode === 'activate') {
+      <app-activar-2fa></app-activar-2fa>
+    } @else if (authMode === 'verify') {
+      <app-verificar-2fa></app-verificar-2fa>
+    } @else if (authMode === 'confirm') {
+      <app-confirmar-cuenta></app-confirmar-cuenta>
+    } @else if (authMode === 'reset-request') {
+      <app-recuperar-contrasena></app-recuperar-contrasena>
+    } @else {
+      <app-crear-nueva-contrasena></app-crear-nueva-contrasena>
+    }
+  </section>
+</main>

@@ -1,0 +1,16 @@
+<form [formGroup]="form" (ngSubmit)="activar()">
+  <div class="form-group">
+    <label for="activate-email">Correo electrónico</label>
+    <input id="activate-email" type="email" formControlName="email">
+  </div>
+  <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Generando...' : 'Activar 2FA' }}
+  </button>
+</form>
+
+<div class="qr-result" *ngIf="qrUrl">
+  <img *ngIf="qrImage" [src]="qrImage" alt="Código QR para Google Authenticator">
+  <p>Escanea esta URL con Google Authenticator:</p>
+  <code>{{ qrUrl }}</code>
+</div>

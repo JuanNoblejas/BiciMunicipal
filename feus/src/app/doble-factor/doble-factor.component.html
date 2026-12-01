@@ -1,0 +1,41 @@
+<h2>Doble factor</h2>
+
+@if (usuarioService.usuario$ | async; as usuario) {
+  @if (usuario.fa2Activated) {
+    <p class="success">
+      ✓ El doble factor está activado. Al entrar, además de la contraseña, se te pedirá
+      el código de Google Authenticator.
+    </p>
+  } @else if (!qrImage) {
+    <p>
+      Protege tu cuenta: además de la contraseña, al entrar tendrás que escribir un
+      código de 6 dígitos que cambia cada 30 segundos en la app Google Authenticator.
+    </p>
+    <button type="button" (click)="activar()" [disabled]="enviando">
+      {{ enviando ? 'Generando...' : 'Activar doble factor' }}
+    </button>
+  } @else {
+    <div class="doble-factor">
+      <img [src]="qrImage" alt="Código QR para Google Authenticator" width="220" height="220">
+      <div class="campo">
+        <ol>
+          <li>Instala Google Authenticator en el móvil.</li>
+          <li>Pulsa "+" y escanea este código QR.</li>
+          <li>Escribe aquí el código de 6 dígitos que aparece.</li>
+        </ol>
+        <p class="ayuda">¿No puedes escanearlo? Clave para escribir a mano: <code>{{ secreto }}</code></p>
+        <label for="codigo-2fa">Código de verificación</label>
+        <div class="fila">
+          <input id="codigo-2fa" type="text" inputmode="numeric" maxlength="6"
+                 placeholder="123456" [(ngModel)]="codigo" autocomplete="one-time-code">
+          <button type="button" (click)="confirmar()" [disabled]="enviando">
+            {{ enviando ? 'Comprobando...' : 'Confirmar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+}
+
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

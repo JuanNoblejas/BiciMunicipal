@@ -1,0 +1,49 @@
+@if (usuarioService.usuario$ | async; as usuario) {
+  <header class="topbar">
+    <div class="marca">
+      <span class="logo">🚲</span> BiciMunicipal
+      <span class="etiqueta">Ciudadano</span>
+    </div>
+    <div class="usuario">
+      <span class="avatar">{{ inicial(usuario.nombre || usuario.userName) }}</span>
+      <div>
+        <strong>{{ usuario.nombre || usuario.userName }} {{ usuario.apellidos }}</strong>
+        <small>{{ usuario.email }}</small>
+      </div>
+      <button type="button" class="boton-secundario" (click)="logout()" [disabled]="isLoggingOut">
+        {{ isLoggingOut ? 'Saliendo...' : 'Cerrar sesión' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="columna">
+    <section class="saludo">
+      <div>
+        <h1>Hola, {{ usuario.nombre || usuario.userName }} 👋</h1>
+        @if (usuario.pagado) {
+          <span class="estado pagado">✓ Alta pagada: ya puedes alquilar bicicletas</span>
+        } @else {
+          <span class="estado pendiente">Falta el pago del alta para poder alquilar</span>
+        }
+      </div>
+      @if (firmaUrl) {
+        <figure class="mi-firma">
+          <img [src]="firmaUrl" alt="Tu firma">
+          <figcaption>Tu firma</figcaption>
+        </figure>
+      }
+    </section>
+
+    <section>
+      @if (!usuario.pagado) {
+        <app-pagar-alta></app-pagar-alta>
+      } @else {
+        <app-alquilar></app-alquilar>
+      }
+    </section>
+
+    <section>
+      <app-doble-factor></app-doble-factor>
+    </section>
+  </div>
+}

@@ -1,0 +1,40 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+  @if (!pedirCodigo) {
+    <h2>Bienvenido de nuevo</h2>
+    <p class="subtitulo">Entra con tu cuenta de empleado del ayuntamiento.</p>
+
+    <div class="campo">
+      <label for="login-email">Correo electrónico</label>
+      <input id="login-email" type="email" formControlName="email"
+             placeholder="nombre@ayuntamiento.es" autocomplete="username">
+    </div>
+    <div class="campo">
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" type="password" formControlName="pwd"
+             placeholder="Tu contraseña" autocomplete="current-password">
+    </div>
+  } @else {
+    <!-- Segundo paso: la cuenta tiene el doble factor activado -->
+    <h2>Verificación en dos pasos</h2>
+    <p class="subtitulo">Abre Google Authenticator y escribe el código de 6 dígitos de BiciMunicipal.</p>
+    <div class="campo">
+      <label for="login-code">Código de verificación</label>
+      <input id="login-code" type="text" inputmode="numeric" maxlength="6"
+             formControlName="code" placeholder="123456" autocomplete="one-time-code">
+    </div>
+  }
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Entrando...' : (pedirCodigo ? 'Verificar y entrar' : 'Entrar') }}
+  </button>
+
+  <div class="enlaces">
+    @if (pedirCodigo) {
+      <a href="" (click)="$event.preventDefault(); cancelarCodigo()">Volver</a>
+    } @else {
+      <a routerLink="/recuperar-contrasena">¿Has olvidado tu contraseña?</a>
+      <a routerLink="/registro">Crear una cuenta</a>
+    }
+  </div>
+</form>

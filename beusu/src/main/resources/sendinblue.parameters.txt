@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://api.sendinblue.com/v3/smtp/email",
+  "headers": [
+    "accept : application/json",
+    "api-key : ${SENDINBLUE_API_KEY}",
+    "content-type : application/json"
+  ],
+  "sender": {
+    "name": "TecySWeb",
+    "email": "${SENDINBLUE_SENDER_EMAIL}"
+  },
+  "subject": "Confirmación de cuenta"
+}

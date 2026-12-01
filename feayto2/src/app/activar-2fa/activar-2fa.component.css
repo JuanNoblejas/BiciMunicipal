@@ -1,0 +1,65 @@
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #334e68;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 0.6rem;
+}
+
+button {
+  width: 100%;
+  padding: 0.85rem;
+  border: 0;
+  border-radius: 0.65rem;
+  color: #fff;
+  background: #087f8c;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.qr-result {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: 0.65rem;
+  background: #edf9f4;
+  color: #334e68;
+}
+
+.qr-result p {
+  margin-top: 0;
+}
+
+.qr-result img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+  border-radius: 0.5rem;
+}
+
+code {
+  overflow-wrap: anywhere;
+  color: #087f8c;
+  font-size: 0.75rem;
+}
+
+.error-msg {
+  color: #b42318;
+  font-size: 0.82rem;
+}

@@ -1,0 +1,68 @@
+<h2>Alquilar bicicleta</h2>
+
+<!-- Paso 2: localización (Geolocation) que se puede sustituir por coordenadas de prueba -->
+<p class="ayuda">{{ mensajeUbicacion }}</p>
+<div class="coordenadas">
+  <label>Latitud <input type="number" step="any" [(ngModel)]="latitud"></label>
+  <label>Longitud <input type="number" step="any" [(ngModel)]="longitud"></label>
+  <button type="button" (click)="obtenerUbicacion()">Usar mi ubicación</button>
+  <button type="button" (click)="buscarEstacion()" [disabled]="buscando">
+    {{ buscando ? 'Buscando...' : 'Buscar mi estación' }}
+  </button>
+</div>
+
+@if (estacion) {
+  <h3>Estás en la estación {{ estacion.estacion.direccion }} ({{ estacion.municipio }})</h3>
+  <p class="ayuda">A {{ estacion.distanciaMetros }} m de ti.</p>
+
+  <!-- Paso 3: bicicletas activas con su batería -->
+  @if (estacion.bicicletas.length === 0) {
+    <p>No hay bicicletas disponibles en esta estación.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th></th><th>Bicicleta</th><th>Batería</th><th>Autonomía</th></tr>
+      </thead>
+      <tbody>
+        @for (bici of estacion.bicicletas; track bici.id) {
+          <tr>
+            <td><input type="radio" name="bici" [value]="bici.id" [(ngModel)]="idBicicleta"></td>
+            <td>{{ bici.matricula }}</td>
+            <td>{{ bici.bateria | number:'1.0-0' }} %</td>
+            <td>{{ bici.autonomiaKm | number:'1.0-1' }} km</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <!-- Paso 4: estación a la que va el ciudadano -->
+    @if (estacion.destinos.length === 0) {
+      <p class="error">No hay ninguna otra estación con hueco en {{ estacion.municipio }}.</p>
+    } @else {
+      <p>
+        <label>¿A qué estación vas?
+          <select [(ngModel)]="idDestino">
+            <option [ngValue]="undefined" disabled>Elige la estación de destino</option>
+            @for (destino of estacion.destinos; track destino.id) {
+              <option [ngValue]="destino.id">{{ destino.direccion }}</option>
+            }
+          </select>
+        </label>
+      </p>
+      <button type="button" (click)="alquilar()" [disabled]="alquilando">
+        {{ alquilando ? 'Alquilando...' : 'Alquilar' }}
+      </button>
+    }
+  }
+}
+
+<!-- Paso 7: el ciudadano ya puede usar la bicicleta -->
+@if (alquiler) {
+  <p class="success">
+    ¡Listo! Ya puedes usar la bicicleta {{ alquiler.matricula }}
+    (batería {{ alquiler.bateria | number:'1.0-0' }} %).
+    Vas de {{ alquiler.estacionOrigen }} a {{ alquiler.estacionDestino }}.
+  </p>
+}
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

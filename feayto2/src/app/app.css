@@ -1,0 +1,158 @@
+.portal-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(420px, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  width: min(1120px, calc(100% - 3rem));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.welcome-panel {
+  padding: 1rem 0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 2.5rem;
+  border-radius: 1.15rem;
+  color: #fff;
+  background: #087f8c;
+  box-shadow: 0 12px 25px rgb(8 127 140 / 22%);
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #087f8c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: #102a43;
+  font-family: 'Manrope', sans-serif;
+}
+
+h1 {
+  max-width: 500px;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.welcome-copy {
+  max-width: 430px;
+  margin: 1.5rem 0 2.5rem;
+  color: #627d98;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.welcome-points {
+  display: grid;
+  gap: 0.85rem;
+  color: #486581;
+  font-size: 0.9rem;
+}
+
+.welcome-points span {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.welcome-points strong {
+  color: #f08c46;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.auth-card {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgb(152 179 190 / 25%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 25px 70px rgb(42 67 101 / 12%);
+}
+
+.auth-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.04em;
+}
+
+.auth-heading > p:last-child {
+  margin: 0.65rem 0 1.8rem;
+  color: #829ab1;
+  font-size: 0.92rem;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid #e6eef2;
+}
+
+.auth-tabs button {
+  position: relative;
+  padding: 0 0 0.8rem;
+  border: 0;
+  color: #829ab1;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.auth-tabs button.active {
+  color: #087f8c;
+}
+
+.auth-tabs button.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #087f8c;
+  content: '';
+}
+
+@media (max-width: 760px) {
+  .portal-shell {
+    display: block;
+    width: min(100% - 2rem, 560px);
+    padding: 2rem 0;
+  }
+
+  .welcome-panel {
+    padding-bottom: 2rem;
+  }
+
+  .brand-mark {
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.3rem, 12vw, 3.5rem);
+  }
+
+  .welcome-points {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 1.5rem;
+  }
+}

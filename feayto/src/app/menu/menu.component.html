@@ -1,0 +1,76 @@
+@if (usuarioService.usuario$ | async; as usuario) {
+  <header class="topbar">
+    <div class="marca">
+      <span class="logo">🚲</span> BiciMunicipal
+      <span class="etiqueta">Ayuntamiento</span>
+    </div>
+    <div class="usuario">
+      <span class="avatar">{{ inicial(usuario.nombre || usuario.userName) }}</span>
+      <div>
+        <strong>{{ usuario.nombre || usuario.userName }} {{ usuario.apellidos }}</strong>
+        <small>{{ usuario.municipio }}</small>
+      </div>
+      <button type="button" class="boton-secundario" (click)="logout()" [disabled]="isLoggingOut">
+        {{ isLoggingOut ? 'Saliendo...' : 'Cerrar sesión' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <nav class="sidebar">
+      <button type="button" [class.activa]="selectedOption === 0" (click)="select(0)">
+        <span class="icono">🏠</span> Inicio
+      </button>
+      @for (opcion of opciones; track opcion.id) {
+        <button type="button" [class.activa]="selectedOption === opcion.id" (click)="select(opcion.id)">
+          <span class="icono">{{ opcion.icono }}</span> {{ opcion.texto }}
+        </button>
+      }
+    </nav>
+
+    <main class="contenido">
+      @if (selectedOption === 0) {
+        <section class="bienvenida">
+          <h1>Hola, {{ usuario.nombre || usuario.userName }}</h1>
+          <p class="subtitulo">¿Qué quieres hacer hoy en {{ usuario.municipio }}?</p>
+          <div class="tarjetas">
+            @for (opcion of opciones; track opcion.id) {
+              <button type="button" (click)="select(opcion.id)">
+                <span class="icono">{{ opcion.icono }}</span>
+                <strong>{{ opcion.texto }}</strong>
+                <span>{{ opcion.descripcion }}</span>
+              </button>
+            }
+          </div>
+        </section>
+      }
+      @if (selectedOption === 6) {
+        <app-especificar-municipio></app-especificar-municipio>
+      }
+      @if (selectedOption === 1) {
+        <app-crear-vehiculos></app-crear-vehiculos>
+      }
+      @if (selectedOption === 7) {
+        <app-comprar-bicicletas></app-comprar-bicicletas>
+      }
+      @if (selectedOption === 4) {
+        <app-gestionar-bicicleta></app-gestionar-bicicleta>
+      }
+      @if (selectedOption === 8) {
+        <app-ubicar-bicicletas></app-ubicar-bicicletas>
+      }
+      @if (selectedOption === 2) {
+        <app-ubicar-estacion></app-ubicar-estacion>
+      }
+      @if (selectedOption === 9) {
+        <app-consultar-mapa></app-consultar-mapa>
+      }
+      @if (selectedOption === 5) {
+        <app-mapa></app-mapa>
+      }
+      @if (selectedOption === 10) {
+        <app-doble-factor></app-doble-factor>
+      }
+    </main>
+  </div>
+}

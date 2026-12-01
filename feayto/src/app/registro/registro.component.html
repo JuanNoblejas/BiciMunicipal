@@ -1,0 +1,79 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Crear cuenta de empleado</h2>
+  <p class="subtitulo">Te enviaremos un correo para confirmar la cuenta.</p>
+
+  <div class="grupo">
+    <p class="grupo-titulo">Tus datos</p>
+    <div class="dos-columnas">
+      <div class="campo">
+        <label for="reg-nombre">Nombre</label>
+        <input id="reg-nombre" type="text" formControlName="nombre" autocomplete="given-name">
+      </div>
+      <div class="campo">
+        <label for="reg-apellidos">Apellidos</label>
+        <input id="reg-apellidos" type="text" formControlName="apellidos" autocomplete="family-name">
+      </div>
+    </div>
+    <div class="campo">
+      <label for="reg-email">Correo electrónico</label>
+      <input id="reg-email" type="email" formControlName="email" placeholder="nombre@ayuntamiento.es" autocomplete="email">
+      <span class="error" *ngIf="form.controls.email.invalid && form.controls.email.touched">
+        Escribe un correo electrónico válido.
+      </span>
+    </div>
+  </div>
+
+  <div class="grupo">
+    <p class="grupo-titulo">Tu municipio</p>
+    <div class="campo">
+      <label for="reg-municipio">Municipio del que eres funcionario</label>
+      <input id="reg-municipio" type="text" formControlName="municipio" placeholder="Por ejemplo: Ciudad Real">
+    </div>
+    <div class="dos-columnas">
+      <div class="campo">
+        <label for="reg-latitud">Latitud del centro</label>
+        <input id="reg-latitud" type="number" step="any" formControlName="latitud" placeholder="38.9848">
+      </div>
+      <div class="campo">
+        <label for="reg-longitud">Longitud del centro</label>
+        <input id="reg-longitud" type="number" step="any" formControlName="longitud" placeholder="-3.9274">
+      </div>
+    </div>
+    <span class="error"
+          *ngIf="(form.controls.latitud.invalid || form.controls.longitud.invalid) && form.controls.longitud.touched">
+      La latitud va de -90 a 90 y la longitud de -180 a 180.
+    </span>
+  </div>
+
+  <div class="grupo">
+    <p class="grupo-titulo">Contraseña</p>
+    <div class="dos-columnas">
+      <div class="campo">
+        <label for="reg-pwd1">Contraseña</label>
+        <input id="reg-pwd1" type="password" formControlName="pwd1" autocomplete="new-password">
+      </div>
+      <div class="campo">
+        <label for="reg-pwd2">Repite la contraseña</label>
+        <input id="reg-pwd2" type="password" formControlName="pwd2" autocomplete="new-password">
+      </div>
+    </div>
+    <span class="ayuda">Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</span>
+    <span class="error" *ngIf="form.controls.pwd1.invalid && form.controls.pwd1.touched">
+      La contraseña no cumple los requisitos.
+    </span>
+    <span class="error" *ngIf="form.errors?.['passwordMismatch'] && form.controls.pwd2.touched">
+      Las contraseñas no coinciden.
+    </span>
+  </div>
+
+  <p class="error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage" role="status">{{ successMessage }}</p>
+
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Registrando...' : 'Crear cuenta' }}
+  </button>
+
+  <div class="enlaces">
+    <a routerLink="/login">¿Ya tienes cuenta? Inicia sesión</a>
+  </div>
+</form>

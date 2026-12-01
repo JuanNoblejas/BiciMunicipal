@@ -1,0 +1,136 @@
+<form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label for="nombre">Nombre</label>
+    <input
+      type="text"
+      id="nombre"
+      formControlName="nombre"
+      [class.invalid]="
+        registroForm.get('nombre')?.invalid &&
+        registroForm.get('nombre')?.touched
+      "
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="apellidos">Apellidos</label>
+    <input
+      type="text"
+      id="apellidos"
+      formControlName="apellidos"
+      [class.invalid]="
+        registroForm.get('apellidos')?.invalid &&
+        registroForm.get('apellidos')?.touched
+      "
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="email">Correo Electrónico</label>
+    <input
+      type="email"
+      id="email"
+      formControlName="email"
+      [class.invalid]="
+        registroForm.get('email')?.invalid &&
+        registroForm.get('email')?.touched
+      "
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="municipio">Municipio</label>
+    <input
+      type="text"
+      id="municipio"
+      formControlName="municipio"
+      [class.invalid]="
+        registroForm.get('municipio')?.invalid &&
+        registroForm.get('municipio')?.touched
+      "
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="latitud">Latitud</label>
+    <input
+      type="number"
+      step="any"
+      id="latitud"
+      formControlName="latitud"
+      [class.invalid]="
+        registroForm.get('latitud')?.invalid &&
+        registroForm.get('latitud')?.touched
+      "
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="longitud">Longitud</label>
+    <input
+      type="number"
+      step="any"
+      id="longitud"
+      formControlName="longitud"
+      [class.invalid]="
+        registroForm.get('longitud')?.invalid &&
+        registroForm.get('longitud')?.touched
+      "
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="pwd1">Contraseña</label>
+    <input
+      type="password"
+      id="pwd1"
+      formControlName="pwd1"
+      [class.invalid]="
+        registroForm.get('pwd1')?.invalid &&
+        registroForm.get('pwd1')?.touched
+      "
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="pwd2">Confirmar Contraseña</label>
+    <input
+      type="password"
+      id="pwd2"
+      formControlName="pwd2"
+      [class.invalid]="
+        (
+          registroForm.get('pwd2')?.invalid ||
+          registroForm.errors?.['passwordMismatch']
+        ) &&
+        registroForm.get('pwd2')?.touched
+      "
+    >
+    <span
+      class="error-msg"
+      *ngIf="
+        registroForm.errors?.['passwordMismatch'] &&
+        registroForm.get('pwd2')?.touched
+      "
+    >
+      Las contraseñas no coinciden.
+    </span>
+  </div>
+
+  <!-- Deshabilitar botón mientras carga -->
+  <button
+    type="submit"
+    [disabled]="isSubmitting"
+    class="btn-submit"
+  >
+    <span *ngIf="!isSubmitting">Registrar Cuenta</span>
+    <span *ngIf="isSubmitting" class="spinner">Cargando...</span>
+  </button>
+
+  <p *ngIf="successMessage" class="success-msg" role="status">
+    {{ successMessage }}
+  </p>
+  <p *ngIf="errorMessage" class="error-msg" role="alert">
+    {{ errorMessage }}
+  </p>
+</form>

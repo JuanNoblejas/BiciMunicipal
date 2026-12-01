@@ -1,0 +1,27 @@
+<h1>Comprar bicicletas</h1>
+
+<p>Precio de cada bicicleta: <strong>{{ precio | number }} €</strong></p>
+
+@if (!mostrarFormulario) {
+  <p>
+    Número de bicicletas: <input type="number" [(ngModel)]="cantidad" min="1" max="100">
+    Total: <strong>{{ precio * cantidad | number }} €</strong>
+  </p>
+  <button (click)="irAlPago()" [disabled]="cantidad < 1">Ir al pago</button>
+}
+
+@if (mostrarFormulario && compra) {
+  <p>
+    Has prerreservado {{ compra.cantidad }} bicicletas para {{ compra.municipio }}
+    durante 30 minutos. Importe: <strong>{{ compra.importe | number }} €</strong>
+  </p>
+  <!-- Formulario de la tarjeta: lo dibuja Stripe dentro de este div (libro, Figura 664) -->
+  <div id="card-element" class="tarjeta"></div>
+  <p class="ayuda">Tarjeta de pruebas: 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC.</p>
+  <button (click)="pagar()" [disabled]="pagando">
+    {{ pagando ? 'Pagando...' : 'Pagar ' + (compra.importe | number) + ' €' }}
+  </button>
+}
+
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

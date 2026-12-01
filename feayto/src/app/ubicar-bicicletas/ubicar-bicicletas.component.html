@@ -1,0 +1,39 @@
+<h1>Ubicar bicicletas</h1>
+
+@if (bicicletas.length === 0) {
+  <p>Tu municipio todavía no tiene bicicletas asignadas. Usa "Comprar bicicletas".</p>
+} @else {
+  <p>1. Marca las bicicletas que quieres llevar a una estación:</p>
+  <table border="1">
+    <thead>
+      <tr><th></th><th>Matrícula</th><th>Batería</th><th>Activa</th><th>Estación actual</th></tr>
+    </thead>
+    <tbody>
+      @for (b of bicicletas; track b.id) {
+        <tr (click)="cambiarSeleccion(b.id)">
+          <td><input type="checkbox" [checked]="seleccionadas.has(b.id)"></td>
+          <td>{{ b.matricula }}</td>
+          <td>{{ b.bateria }} %</td>
+          <td>{{ b.activo ? 'Sí' : 'No' }}</td>
+          <td>{{ b.estacion || '(ninguna)' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p>
+    2. Estación:
+    <select [(ngModel)]="idEstacion">
+      @for (e of estaciones; track e.id) {
+        <option [ngValue]="e.id">
+          {{ e.direccion }} ({{ e.bicicletas }}/{{ e.capacidad }}, {{ e.capacidad - e.bicicletas }} huecos)
+        </option>
+      }
+    </select>
+  </p>
+
+  <button (click)="ubicar()">3. Ubicar {{ seleccionadas.size }} bicicleta(s)</button>
+}
+
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

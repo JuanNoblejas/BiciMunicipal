@@ -1,0 +1,73 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Crear cuenta</h2>
+  <p class="subtitulo">
+    Te enviaremos un correo para confirmarla. Después tendrás que pagar una única
+    vez 100 € para poder alquilar bicicletas.
+  </p>
+
+  <div class="grupo">
+    <p class="grupo-titulo">Tus datos</p>
+    <div class="dos-columnas">
+      <div class="campo">
+        <label for="reg-nombre">Nombre</label>
+        <input id="reg-nombre" type="text" formControlName="nombre" autocomplete="given-name">
+      </div>
+      <div class="campo">
+        <label for="reg-apellidos">Apellidos</label>
+        <input id="reg-apellidos" type="text" formControlName="apellidos" autocomplete="family-name">
+      </div>
+    </div>
+    <div class="campo">
+      <label for="reg-email">Correo electrónico</label>
+      <input id="reg-email" type="email" formControlName="email" placeholder="tu@correo.com" autocomplete="email">
+      <span class="error" *ngIf="form.controls.email.invalid && form.controls.email.touched">
+        Escribe un correo electrónico válido.
+      </span>
+    </div>
+  </div>
+
+  <div class="grupo">
+    <p class="grupo-titulo">Contraseña</p>
+    <div class="dos-columnas">
+      <div class="campo">
+        <label for="reg-pwd1">Contraseña</label>
+        <input id="reg-pwd1" type="password" formControlName="pwd1" autocomplete="new-password">
+      </div>
+      <div class="campo">
+        <label for="reg-pwd2">Repite la contraseña</label>
+        <input id="reg-pwd2" type="password" formControlName="pwd2" autocomplete="new-password">
+      </div>
+    </div>
+    <span class="ayuda">Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</span>
+    <span class="error" *ngIf="form.controls.pwd1.invalid && form.controls.pwd1.touched">
+      La contraseña no cumple los requisitos.
+    </span>
+    <span class="error" *ngIf="form.errors?.['passwordMismatch'] && form.controls.pwd2.touched">
+      Las contraseñas no coinciden.
+    </span>
+  </div>
+
+  <div class="grupo">
+    <p class="grupo-titulo">Tu firma</p>
+    <span class="ayuda">Firma con el ratón o con el dedo dentro del recuadro.</span>
+    <canvas #lienzo id="reg-firma" class="firma" width="460" height="160"
+            (pointerdown)="empezarTrazo($event)" (pointermove)="seguirTrazo($event)"
+            (pointerup)="terminarTrazo()" (pointercancel)="terminarTrazo()"
+            aria-label="Recuadro para firmar"></canvas>
+    <div class="enlaces">
+      <span class="ayuda">{{ haFirmado ? '✓ Firma hecha' : 'Todavía no has firmado' }}</span>
+      <a href="" (click)="$event.preventDefault(); borrarFirma()">Borrar firma</a>
+    </div>
+  </div>
+
+  <p class="error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage" role="status">{{ successMessage }}</p>
+
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Registrando...' : 'Crear cuenta' }}
+  </button>
+
+  <div class="enlaces">
+    <a routerLink="/login">¿Ya tienes cuenta? Inicia sesión</a>
+  </div>
+</form>

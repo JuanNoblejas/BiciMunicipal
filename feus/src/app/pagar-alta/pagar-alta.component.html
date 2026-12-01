@@ -1,0 +1,18 @@
+<h2>Pago del alta</h2>
+<p>Para poder alquilar bicicletas hay que hacer un único pago de <strong>100 €</strong>.</p>
+
+@if (!mostrarFormulario) {
+  <button (click)="irAlPago()">Ir al pago</button>
+}
+
+@if (mostrarFormulario) {
+  <!-- Formulario de la tarjeta: lo dibuja Stripe dentro de este div (libro, Figura 664) -->
+  <div id="card-element" class="tarjeta"></div>
+  <p class="ayuda">Tarjeta de pruebas: 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC.</p>
+  <button (click)="pagar()" [disabled]="pagando">
+    {{ pagando ? 'Pagando...' : 'Pagar 100 €' }}
+  </button>
+}
+
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

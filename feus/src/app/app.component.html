@@ -1,0 +1,31 @@
+<!-- Pantallas de acceso: panel de presentación a la izquierda y formulario a la derecha.
+     En el menú (/menu) solo se muestra el contenido de la ruta. -->
+<div [class.auth-page]="!isMenuRoute">
+  @if (!isMenuRoute) {
+    <aside class="auth-brand">
+      <div class="marca"><span class="logo">🚲</span> BiciMunicipal</div>
+      <h1>Muévete en bicicleta eléctrica</h1>
+      <p>Alquila una bicicleta en cualquier estación de recarga de cualquier municipio.</p>
+      <ul>
+        <li>📍 Te localizamos y te decimos en qué estación estás</li>
+        <li>🔋 Ves la batería y la autonomía de cada bicicleta</li>
+        <li>💶 Un único pago de 100 € para darte de alta</li>
+      </ul>
+    </aside>
+  }
+
+  <main [class.auth-main]="!isMenuRoute">
+    @if (!isMenuRoute) {
+      <nav class="auth-tabs">
+        <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
+        <a routerLink="/registro" routerLinkActive="activo">Registrarse</a>
+      </nav>
+    }
+    <div [class.auth-card]="!isMenuRoute">
+      <div class="session-check" *ngIf="usuarioService.isCheckingSession">
+        Comprobando sesión...
+      </div>
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

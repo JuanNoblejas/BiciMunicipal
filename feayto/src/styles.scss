@@ -1,0 +1,293 @@
+@import "leaflet/dist/leaflet.css";
+
+/* ===================================================================
+   Estilos comunes de feayto (portal del empleado de ayuntamiento).
+   Los colores están en variables para cambiarlos en un solo sitio.
+   =================================================================== */
+:root {
+  --primario: #176b87;
+  --primario-oscuro: #0f4c61;
+  --primario-claro: #e3f1f6;
+  --acento: #f2a541;
+  --fondo: #f3f6f9;
+  --tarjeta: #ffffff;
+  --texto: #1f2933;
+  --texto-suave: #52606d;
+  --borde: #dfe6ee;
+  --error: #b42318;
+  --exito: #1a7f37;
+  --aviso: #9a6700;
+  --radio: .75rem;
+  --sombra: 0 10px 30px rgba(15, 76, 97, .10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+h1, h2, h3 { color: var(--texto); line-height: 1.2; }
+a { color: var(--primario); }
+
+/* ---------- Formularios y botones ---------- */
+label { font-size: .9rem; font-weight: 600; color: var(--texto-suave); }
+
+input, select {
+  padding: .7rem .8rem;
+  border: 1px solid var(--borde);
+  border-radius: .5rem;
+  font: inherit;
+  background: #fff;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px var(--primario-claro);
+}
+
+button {
+  padding: .7rem 1.1rem;
+  border: 0;
+  border-radius: .5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primario);
+  cursor: pointer;
+  transition: background .15s;
+}
+button:hover:not(:disabled) { background: var(--primario-oscuro); }
+button:disabled { opacity: .6; cursor: wait; }
+
+.boton-secundario {
+  color: var(--primario);
+  background: var(--primario-claro);
+}
+.boton-secundario:hover:not(:disabled) { color: #fff; }
+
+.error { color: var(--error); }
+.success { color: var(--exito); }
+.aviso { color: var(--aviso); }
+.ayuda, .subtitulo { color: var(--texto-suave); font-size: .9rem; }
+
+table { border-collapse: collapse; background: #fff; }
+th, td { padding: .5rem .75rem; border: 1px solid var(--borde); text-align: left; }
+th { background: var(--primario-claro); }
+
+/* ---------- Pantallas de acceso (login, registro, contraseñas) ---------- */
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(18rem, 2fr) 3fr;
+  min-height: 100vh;
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem;
+  color: #fff;
+  background: linear-gradient(150deg, var(--primario) 0%, var(--primario-oscuro) 100%);
+}
+.auth-brand h1 { margin: 0; font-size: 2.2rem; color: #fff; }
+.auth-brand p { margin: 0; font-size: 1.05rem; opacity: .9; }
+.auth-brand ul { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .8rem; }
+.auth-brand li {
+  padding: .8rem 1rem;
+  border-radius: var(--radio);
+  background: rgba(255, 255, 255, .12);
+}
+
+.marca { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.2rem; }
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  background: var(--acento);
+}
+
+.auth-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: .25rem;
+  margin-bottom: 1rem;
+  padding: .3rem;
+  border-radius: 999px;
+  background: #e6edf3;
+}
+.auth-tabs a {
+  padding: .5rem 1.2rem;
+  border-radius: 999px;
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-tabs a.activo { color: var(--primario); background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+
+.auth-card {
+  width: 100%;
+  max-width: 34rem;
+  padding: 2rem 2.25rem;
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  box-shadow: var(--sombra);
+}
+
+.auth-form { display: grid; gap: .55rem; }
+.auth-form h2 { margin: 0; font-size: 1.6rem; }
+.auth-form .subtitulo { margin: 0 0 .75rem; }
+.auth-form button[type=submit] { margin-top: .75rem; padding: .85rem; font-size: 1rem; }
+.auth-form .error, .auth-form .success { margin: .25rem 0; font-size: .9rem; }
+
+.grupo {
+  display: grid;
+  gap: .55rem;
+  margin-top: .5rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--borde);
+}
+.grupo-titulo { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primario); }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.campo { display: grid; gap: .35rem; }
+
+.enlaces { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: .75rem; font-size: .9rem; }
+
+.session-check { padding: .75rem; color: var(--texto-suave); text-align: center; }
+
+/* ---------- Menú (panel del empleado) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1100; // por encima de los controles del mapa (Leaflet usa 1000)
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1.5rem;
+  color: #fff;
+  background: var(--primario-oscuro);
+}
+.topbar .etiqueta {
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  background: rgba(255, 255, 255, .15);
+}
+.usuario { display: flex; align-items: center; gap: .75rem; }
+.usuario small { display: block; opacity: .8; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--primario-oscuro);
+  background: var(--acento);
+}
+.topbar .boton-secundario { color: #fff; background: rgba(255, 255, 255, .15); }
+
+.cuerpo { display: grid; grid-template-columns: 16rem 1fr; min-height: calc(100vh - 4rem); }
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1.25rem .75rem;
+  border-right: 1px solid var(--borde);
+  background: #fff;
+}
+.sidebar button {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .7rem .9rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--texto);
+  background: transparent;
+}
+.sidebar button:hover:not(:disabled) { color: var(--texto); background: var(--fondo); }
+.sidebar button.activa, .sidebar button.activa:hover:not(:disabled) { color: var(--primario); font-weight: 700; background: var(--primario-claro); }
+.icono { width: 1.5rem; text-align: center; font-size: 1.15rem; }
+
+.contenido { padding: 2rem; min-width: 0; }
+.contenido > * {
+  display: block;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  box-shadow: var(--sombra);
+}
+.contenido h1 { margin-top: 0; font-size: 1.6rem; }
+
+.bienvenida h1 { margin-bottom: .25rem; }
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.tarjetas button {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: 1.1rem;
+  text-align: left;
+  font-weight: 400;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  background: #fff;
+}
+.tarjetas button:hover:not(:disabled) { color: var(--texto); border-color: var(--primario); background: var(--primario-claro); }
+.tarjetas strong { font-size: 1rem; }
+.tarjetas span { color: var(--texto-suave); font-size: .85rem; }
+.tarjetas .icono { width: auto; text-align: left; font-size: 1.6rem; }
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-brand { padding: 2rem 1.5rem; }
+  .auth-brand ul { display: none; }
+  .cuerpo { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--borde); }
+  .sidebar button { flex: 0 0 auto; }
+  .contenido { padding: 1rem; }
+  .dos-columnas { grid-template-columns: 1fr; }
+  .usuario div:not(.avatar) { display: none; }
+}
+
+/* ---------- Mapa ---------- */
+.leaflet-tile-pane {
+  filter: grayscale(100%) brightness(1.05) contrast(0.9);
+}
+
+/* ---------- Doble factor: QR a la izquierda y pasos a la derecha ---------- */
+.doble-factor { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.doble-factor img { border: 1px solid var(--borde); border-radius: var(--radio); background: #fff; }
+.doble-factor ol { margin: 0 0 .75rem; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.fila { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fila input { width: 9rem; letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+
+/* ---------- Barra superior en el móvil: que quepa sin scroll horizontal ---------- */
+@media (max-width: 600px) {
+  .topbar { padding: .6rem 1rem; gap: .5rem; }
+  .topbar .etiqueta { display: none; }
+  .marca { font-size: 1rem; }
+  .topbar .boton-secundario { padding: .5rem .7rem; font-size: .85rem; white-space: nowrap; }
+}

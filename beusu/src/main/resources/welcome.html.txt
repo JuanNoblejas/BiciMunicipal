@@ -1,0 +1,11 @@
+<html>
+<body>
+<p>Gracias por registrarte en nuestro sistema.</p>
+<p>
+Por favor, haz clic
+<!-- #TOKEN# se sustituye por el id aleatorio de Token antes de enviar el correo. -->
+<a href="#BACKEND_URL#/users/confirm/#TOKEN#">aquí</a>
+para confirmar la creación de tu cuenta y poder acceder a todos nuestros servicios.
+</p>
+</body>
+</html>

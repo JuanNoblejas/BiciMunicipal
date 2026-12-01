@@ -1,0 +1,20 @@
+<h1>Especificar municipio</h1>
+
+@if (estado) {
+  <p>Municipio: <strong>{{ estado.municipio }}</strong></p>
+
+  @if (estado.cargado) {
+    <p class="success">
+      Los puntos de interés ya están cargados: {{ estado.puntosDeInteres }} direcciones.
+    </p>
+  } @else {
+    <p>Los puntos de interés de tu municipio todavía no están cargados.
+       Hay que cargarlos antes de poder crear estaciones.</p>
+    <button (click)="cargar()" [disabled]="cargando">
+      {{ cargando ? 'Cargando desde idee.es (puede tardar un minuto)...' : 'Cargar puntos de interés' }}
+    </button>
+  }
+}
+
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

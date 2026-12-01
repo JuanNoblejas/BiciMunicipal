@@ -1,0 +1,4 @@
+button { padding: .75rem; border: 0; border-radius: .4rem; color: white; background: #176b87; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+.error { color: #b42318; }
+.success { color: #1a7f37; }

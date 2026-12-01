@@ -1,0 +1,38 @@
+<h1>Gestionar bicicletas</h1>
+
+@if (bicicletas.length === 0) {
+  <p>Tu municipio todavía no tiene bicicletas asignadas.</p>
+} @else {
+  <p>Pulsa en una bicicleta para cambiar su estado:</p>
+  <table border="1">
+    <thead>
+      <tr><th>Matrícula</th><th>Estado</th><th>Observación</th><th>Batería</th><th>Estación</th></tr>
+    </thead>
+    <tbody>
+      @for (b of bicicletas; track b.id) {
+        <tr (click)="seleccionar(b)" [class.seleccionada]="b === seleccionada" [class.inactiva]="!b.activo">
+          <td>{{ b.matricula }}</td>
+          <td>{{ b.activo ? 'Activa' : 'NO activa' }}</td>
+          <td>{{ b.observacion || '' }}</td>
+          <td>{{ b.bateria }} %</td>
+          <td>{{ b.estacion || '(ninguna)' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+@if (seleccionada) {
+  <h2>Bicicleta {{ seleccionada.matricula }}</h2>
+  <p>
+    <label><input type="checkbox" [(ngModel)]="activo"> Activa (se puede alquilar)</label>
+  </p>
+  <p>
+    Observación:
+    <input type="text" [(ngModel)]="observacion" maxlength="255" placeholder="Por ejemplo: pinchada, robada...">
+  </p>
+  <button (click)="guardar()">Guardar</button>
+}
+
+<p class="success" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
